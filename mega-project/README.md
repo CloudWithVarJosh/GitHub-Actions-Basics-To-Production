@@ -1,6 +1,8 @@
-# GitHub Actions: Production-Grade DevSecOps & Continuous Delivery Workflow
+# GitHub Actions Mega Project: Build a Production-Grade CI/CD & DevSecOps Pipeline
 
 ## Video reference for this lecture is the following:
+
+[![Watch the video](https://img.youtube.com/vi/mQ6fDNj6wIM/maxresdefault.jpg)](https://www.youtube.com/watch?v=mQ6fDNj6wIM&ab_channel=CloudWithVarJosh)
 
 ---
 
@@ -34,7 +36,7 @@ Whether you're starting your Cloud & DevOps journey, preparing for interviews, p
   - [Stage 4: Run and Verify the Initial Workflow](#stage-4-run-and-verify-the-initial-workflow)
 
 - [Phase 2: Continuous Integration & Artifact Publishing](#phase-2-continuous-integration--artifact-publishing)
-  - [Stage 5: Integrate Trivy Filesystem Security Scanning](#stage-5-integrate-trivy-filesystem-security-scanning)
+  - [Stage 5: Integrate Trivy Repo Security Scanning](#stage-5-integrate-trivy-repo-security-scanning)
   - [Stage 6: Build and Validate the Application](#stage-6-build-and-validate-the-application)
   - [Labs: Create AWS Infrastructure for Our Application](#labs-create-aws-infrastructure-for-our-application)
     - [Lab 1: Create an Amazon EKS Cluster](#lab-1-create-an-amazon-eks-cluster)
@@ -129,12 +131,15 @@ We will approach this project in five phases:
 
 # **Phase 0: Understand the Application**
 
+![Alt text](/images/mp1.png)
+
 - Explore the **three-tier architecture**, including the React frontend, Spring Boot backend, and **Amazon RDS for PostgreSQL** database.
 - Understand how the **frontend, backend, and database interact** to deliver application functionality.
 
 ---
 
 ## Stage 0: Understand the Application Architecture
+
 
 Before building our CI workflow, let's understand **what our application does and how its components work together**. As seen in the diagram, the application follows a **three-tier architecture**, separating the user interface, application logic, and data storage.
 
@@ -222,6 +227,8 @@ We will progressively build a **GitHub Actions CI/CD automation workflow**. The 
 
 - Establish the **project structure**, initialize the GitHub repository, configure **SSH authentication**, and push the initial application code.
 - Implement **repository governance** through branch protection rules and GitHub Environments, and establish the initial GitHub Actions workflow.
+
+![Alt text](/images/mp2-.png)
 
 ---
 
@@ -750,12 +757,14 @@ We can now progressively introduce the actual build and test capabilities.
 
 # **Phase 2: Continuous Integration & Artifact Publishing**
 
+![Alt text](/images/mp2.png)
+
 - Build and validate the backend and frontend through **automated testing, code coverage analysis, SonarQube Quality Gates, and Trivy security scanning**.
 - Containerize the **validated application artifacts**, scan container images for vulnerabilities, and publish the same scanned images to **Amazon ECR** using version-based tags.
 
 ---
 
-## Stage 5: Integrate Trivy Filesystem Security Scanning
+## Stage 5: Integrate Trivy Repo Security Scanning
 
 In this stage, we extend the existing GitHub Actions workflow from Stage 3 by introducing **Trivy filesystem scanning as a dedicated job**. This separates repository-wide security scanning from application-specific build and test jobs, making the workflow easier to maintain and extend.
 
@@ -1526,6 +1535,8 @@ We will do the labs in the below sequence:
 
 ### Lab 1: Create an Amazon EKS Cluster
 
+![Alt text](/images/mp5.png)
+
 We will use **`eksctl`** to create our Amazon EKS cluster. `eksctl` is a command-line tool that simplifies EKS cluster creation and management. Instead of creating each AWS resource manually, we will define our cluster configuration in a YAML file and use it to provision the infrastructure.
 
 Create a file named `eks-config.yaml` with the following configuration:
@@ -1629,6 +1640,8 @@ Finally, confirm that the cluster is **Active** and both worker nodes are availa
 ---
 
 ### Lab 2: Create Networking for SonarQube and Amazon RDS
+
+![Alt text](/images/mp6.png)
 
 In the previous lab, we created our **Amazon EKS cluster**, and `eksctl` provisioned a VPC along with the networking resources required by the cluster. We could deploy SonarQube and Amazon RDS using the existing subnets, but in a production environment, you would typically design the network based on the purpose of each resource and the level of isolation required.
 
@@ -4506,6 +4519,8 @@ We will publish images using our existing application-version and Git commit SHA
 
 Before configuring GitHub Actions to access AWS, let's understand **IAM identities, federation, and why we are using OpenID Connect (OIDC)**.
 
+![Alt text](/images/mp7.png)
+
 - **IAM identities:** AWS provides two relevant IAM identity types:
 
   | Identity | Description |
@@ -4516,7 +4531,7 @@ Before configuring GitHub Actions to access AWS, let's understand **IAM identiti
 - **Federation:** Allows identities managed by an external identity provider (IdP) to access another system without creating separate identities in that system. Two commonly used federation standards are:
   - **SAML 2.0:** Commonly used for corporate workforce identity federation.
   - **OIDC:** Commonly used for applications and workloads, including GitHub Actions, to establish trust with cloud providers.
-
+![Alt text](/images/mp8.png)
   These are common use cases, not exclusive rules. AWS supports both standards for appropriate federation scenarios.
 
 - **Our approach:** We will configure **OIDC federation between GitHub Actions and AWS IAM**. Instead of storing long-lived AWS access keys in GitHub Secrets, we will allow GitHub Actions to request an OIDC token from GitHub and exchange it for **temporary AWS credentials** through Amazon STS.
@@ -5542,6 +5557,8 @@ If a step fails, open the failed job in GitHub Actions and inspect its logs.
 
 # **Phase 3: AWS & EKS Foundation**
 
+![Alt text](/images/mp3.png)
+
 - Prepare the **AWS infrastructure** required to host the application, including Amazon EKS, RDS, networking, and supporting services.
 - Establish secure GitHub Actions access to EKS using **OIDC, dedicated IAM roles, EKS access entries, and Kubernetes RBAC**.
 
@@ -5887,6 +5904,8 @@ kubectl auth can-i create deployments \
 ---
 
 # **Phase 4: Continuous Delivery & Release Management**
+
+![Alt text](/images/mp4.png)
 
 - Prepare DEV and PROD environments and implement **automated deployment and Pull Request workflows**, promoting the same **immutable container images** across environments.
 - Establish **human-controlled code reviews and production approvals**, bootstrap the completed workflows, and validate the **end-to-end developer-to-production release process**.
