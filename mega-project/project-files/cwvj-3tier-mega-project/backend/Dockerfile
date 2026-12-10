@@ -6,6 +6,11 @@ LABEL org.opencontainers.image.title="CWVJ User Management API" \
       org.opencontainers.image.description="Spring Boot backend for the Cloud With VarJosh GitHub Actions Mega Project" \
       org.opencontainers.image.vendor="Cloud With VarJosh"
 
+# Demo-only: Upgrade OS packages to pick up the latest security fixes.
+# Running apt-get upgrade during image builds is not recommended in production.
+RUN apt-get update && apt-get upgrade -y \
+    && rm -rf /var/lib/apt/lists/*
+
 # Create a dedicated non-root system group and user for running the application.
 RUN groupadd --system --gid 10001 appuser \
     && useradd --system \
