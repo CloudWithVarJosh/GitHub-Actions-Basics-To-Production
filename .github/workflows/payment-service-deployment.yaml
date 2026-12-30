@@ -19,6 +19,8 @@ on:
         type: boolean
         default: true
 
+  push:      
+
 jobs:
   run-unit-tests-job:
     runs-on: ubuntu-latest
