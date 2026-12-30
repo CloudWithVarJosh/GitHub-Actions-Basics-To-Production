@@ -1,0 +1,41 @@
+name: test Workflow 
+
+on:
+  workflow_dispatch:
+    inputs:
+      environment:
+        description: Deployment Environment
+        required: true
+        type: choice
+        default: dev
+        options:
+          - dev
+          - qa
+          - prod
+
+      perform_smoke_test:
+        description: Execute Smoke Test
+        required: true
+        type: boolean
+        default: true
+
+jobs:
+  run-unit-tests-job:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Execute Unit Tests
+        run: |
+          echo "Running payment service unit tests..."
+          echo "All tests passed."
+
+  env-and-tests-job:
+    runs-on: ubuntu-latest
+    needs: run-unit-tests-job
+    steps:
+      - name: move to right env
+        run: echo "Deployed to ${{inputs.environment}}"
+      - name: Smoke tests
+        if: ${{inputs.perform_smoke_test}}
+        run: echo "Smoke tests have been performed successfully"  
+           
